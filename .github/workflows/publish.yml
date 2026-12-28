@@ -8,6 +8,10 @@ on:
       tag:
         description: "SMS2Email+ release tag, for example v1.4.6-plus.2"
         required: true
+      reindex:
+        description: "Re-sign the index even if this version is already published"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -67,12 +71,13 @@ jobs:
         env:
           APK: ${{ steps.apk.outputs.path }}
           CODE: ${{ steps.apk.outputs.code }}
+          REINDEX: ${{ inputs.reindex }}
         run: |
           DEST="repo/${APP_ID}_${CODE}.apk"
           if [ -f "$DEST" ]; then
             cmp -s "$APK" "$DEST" || { echo "$DEST already exists with different contents"; exit 1; }
             echo "Version $CODE is already published."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
+            if [ "$REINDEX" != true ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
             exit 0
           fi
           cp "$APK" "$DEST"
@@ -127,7 +132,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
-          git commit -m "Add SMS2Email+ ${TAG#v}"
+          git commit -m "Add SMS2Email+ ${TAG#v}" -m "Index updated by GitHub Actions."
           git push origin HEAD:main
 
       - name: Remove the keystore
