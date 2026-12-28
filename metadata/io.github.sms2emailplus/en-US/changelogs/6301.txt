@@ -1,0 +1,2 @@
+* Brand-new UI: set up a forward in three short steps.
+* PGP encryption: optionally sign and encrypt every forwarded SMS.

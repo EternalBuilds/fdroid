@@ -1,0 +1,10 @@
+# Publish only the generated repository, the app listing and the README.
+# Everything else here (config.yml, keystore.p12, tmp/, archive/ ...) stays on this Mac.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/repo/
+!/metadata/
+/repo/status/
+!/.nojekyll

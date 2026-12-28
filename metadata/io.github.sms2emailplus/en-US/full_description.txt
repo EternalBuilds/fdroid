@@ -1,0 +1,6 @@
+SMS2Email+ forwards the SMS your phone receives to email, even when the app is closed.
+
+What's new compared with SMS2Email (https://github.com/SMS2Email/SMS2Email):
+
+* Brand-new UI: set up a forward in three short steps, and see at a glance where your SMS go.
+* PGP encryption: optionally sign and encrypt every forwarded SMS with a PGP app on your phone.
