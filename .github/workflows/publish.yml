@@ -120,6 +120,8 @@ jobs:
           keypass: {env: FDROID_KEY_PASS}
           keydname: CN=842f57793502, OU=F-Droid
           EOF
+          # Rebuild the copied listing images, so the hashed icon the index points to is always written.
+          rm -rf "repo/$APP_ID"
           fdroid update
           rm -f keystore.p12 config.yml repo-icon.png
 
