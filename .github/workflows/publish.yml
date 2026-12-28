@@ -52,7 +52,8 @@ jobs:
           APK=$(ls "$RUNNER_TEMP"/rel/*.apk)
           [ "$(echo "$APK" | wc -l)" = 1 ] || { echo "Expected exactly one APK"; exit 1; }
           "$BT/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/certs.txt"
-          CERT=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt")
+          # Every signer line must name the same certificate (the wording differs between build-tools versions).
+          CERT=$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt" | sort -u)
           [ "$CERT" = "$APP_CERT_SHA256" ] || { echo "APK is not signed with the SMS2Email+ release key ($CERT)"; exit 1; }
           BADGING=$("$BT/aapt2" dump badging "$APK" | head -1)
           ID=$(echo "$BADGING" | sed -n "s/.*name='\([^']*\)'.*/\1/p")
