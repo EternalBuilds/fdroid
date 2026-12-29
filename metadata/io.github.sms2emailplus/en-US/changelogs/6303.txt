@@ -1,0 +1,4 @@
+* Backup & restore: export all settings to a file, optionally password protected, and import them on another phone. Automatic backups run daily, weekly or monthly to a folder you choose.
+* After an import, the home page shows what is left to do, such as an app password or folder access.
+* PGP: the PGP app now picks each recipient's key for you, with a warning when one has no key.
+* Settings and About moved behind the new gear icon.
