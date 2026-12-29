@@ -1,1 +1,1 @@
-Forward SMS to email, with a new UI and optional PGP encryption
+Forward SMS to email, with SMS filtering and optional PGP encryption

@@ -48,6 +48,27 @@ jobs:
           cd "$RUNNER_TEMP/rel" && sha256sum -c SHA256SUMS
           gh release view "$TAG" --repo "$APP_REPO" --json body --jq .body > "$RUNNER_TEMP/notes.txt"
 
+      # The listing (descriptions, icon, screenshots, changelogs) always comes from the app repo at
+      # the release tag, so this repository and SMS2Email-Plus never show different texts or images.
+      - name: Sync the listing from the app repo
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse \
+            "https://github.com/$APP_REPO" "$RUNNER_TEMP/app"
+          git -C "$RUNNER_TEMP/app" sparse-checkout set metadata/en-US
+          SRC="$RUNNER_TEMP/app/metadata/en-US"
+          DST="metadata/$APP_ID/en-US"
+          for f in full_description.txt short_description.txt; do
+            [ -s "$SRC/$f" ] || { echo "$f is missing in $APP_REPO at $TAG"; exit 1; }
+            cp "$SRC/$f" "$DST/$f"
+          done
+          [ -d "$SRC/images/phoneScreenshots" ] || { echo "No screenshots in $APP_REPO at $TAG"; exit 1; }
+          rm -rf "$DST/images"
+          cp -R "$SRC/images" "$DST/images"
+          echo "Listing synced from $APP_REPO@$TAG:"
+          ls -R "$DST/images"
+
       - name: Check the APK
         id: apk
         run: |
@@ -82,7 +103,11 @@ jobs:
           fi
           cp "$APK" "$DEST"
           CL="metadata/$APP_ID/en-US/changelogs/$CODE.txt"
-          if [ ! -f "$CL" ]; then
+          APP_CL="$RUNNER_TEMP/app/metadata/en-US/changelogs/$CODE.txt"
+          if [ -s "$APP_CL" ]; then
+            # The app repo's changelog for this version, the same text as its store listing.
+            cp "$APP_CL" "$CL"
+          elif [ ! -f "$CL" ]; then
             # F-Droid shows up to 500 characters of the release notes, up to the first "##" heading.
             sed '/^## /q' "$RUNNER_TEMP/notes.txt" | sed '/^## /d' | head -c 500 > "$CL"
           fi
@@ -110,7 +135,7 @@ jobs:
           repo_name: SMS2Email+
           repo_description: >-
             Official F-Droid repository of SMS2Email+, a fork of SMS2Email with a
-            brand-new UI and PGP encryption. Source code:
+            brand-new UI, SMS filtering and PGP encryption. Source code:
             https://github.com/SMS2EmailPlus/SMS2Email-Plus
           repo_icon: repo-icon.png
           archive_older: 0
