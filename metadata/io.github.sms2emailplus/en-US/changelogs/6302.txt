@@ -1,0 +1,4 @@
+* SMS filtering: choose for each forward which SMS it sends, with Include and Exclude rules on the sender, the message text and the SIM, and test them before saving.
+* Several recipients: send each SMS to one or more email addresses.
+* Change a forward's Send from account, and copy settings from another forward when adding one.
+* Clearer home page and dialogs, and PGP Check shows a pass or fail result.
