@@ -129,16 +129,16 @@ jobs:
           umask 077
           echo "$FDROID_KEYSTORE_BASE64" | base64 -d > keystore.p12
           cp repo/icons/repo-icon.png repo-icon.png
-          # The address follows the org's name. While the org moves to EternalBuilds, the new address
-          # is listed as a mirror, so F-Droid apps switch to it by themselves once the old one stops.
+          # GitHub Pages serves this repository at https://<org>.github.io/<repository name>/.
+          # F-Droid's standard layout is <web root>/fdroid/repo, so this repository is named fdroid.
           OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
-          REPO_URL="https://$OWNER.github.io/FDroid/repo"
-          NEW_URL="https://eternalbuilds.github.io/FDroid/repo"
+          REPO_URL="https://$OWNER.github.io/${GITHUB_REPOSITORY#*/}/repo"
+          STANDARD_URL="https://$OWNER.github.io/fdroid/repo"
           MIRRORS=""
-          # A mirror is the folder above repo/. Ours is FDroid, not fdroid, hence nonstandardwebroot.
-          [ "$REPO_URL" != "$NEW_URL" ] && MIRRORS="nonstandardwebroot: true
-          mirrors:
-            - ${NEW_URL%/repo}"
+          # While moving to the standard address, list it as a mirror, so F-Droid apps switch to it
+          # by themselves once the old address stops.
+          [ "$REPO_URL" != "$STANDARD_URL" ] && MIRRORS="mirrors:
+            - ${STANDARD_URL%/repo}"
           cat > config.yml <<EOF
           sdk_path: $ANDROID_HOME
           repo_url: $REPO_URL
