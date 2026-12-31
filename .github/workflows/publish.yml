@@ -1,12 +1,23 @@
-# Adds an app's GitHub release (for now SMS2Email+) to this F-Droid repository and re-signs the index.
-# Started by SMS2Email-Plus when a release is published, or by hand from the Actions tab.
+# Adds an EternalBuilds app's GitHub release to this F-Droid repository and re-signs the index.
+# Started by each app's release workflow, or by hand from the Actions tab.
+#
+# To add an app: add it to the `app` choices and to the table in "Choose the app", with its
+# app ID and the SHA-256 of its release signing certificate, and add metadata/<app ID>.yml.
 name: Publish release
 
 on:
   workflow_dispatch:
     inputs:
+      app:
+        description: "App"
+        type: choice
+        # SMS2Email-Plus first: its release workflow does not pass the app yet.
+        options:
+          - SMS2Email-Plus
+          - AudioRecords
+        default: SMS2Email-Plus
       tag:
-        description: "SMS2Email+ release tag, for example v1.4.6-plus.2"
+        description: "Release tag, for example v1.0.0"
         required: true
       reindex:
         description: "Re-sign the index even if this version is already published"
@@ -20,17 +31,36 @@ concurrency:
   group: publish
   cancel-in-progress: false
 
-env:
-  APP_REPO: ${{ github.repository_owner }}/SMS2Email-Plus
-  APP_ID: io.github.sms2emailplus
-  # SHA-256 of the SMS2Email+ release signing certificate. APKs signed with any other key are refused.
-  APP_CERT_SHA256: ffe32bacd4a86de141fc86c6df4ca1f4758c3bbf06d86113e735c2a37d441701
 
 jobs:
   publish:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+
+      # Each app's ID and the SHA-256 of its release signing certificate. APKs signed with any
+      # other key are refused.
+      - name: Choose the app
+        env:
+          APP: ${{ inputs.app }}
+        run: |
+          case "$APP" in
+            SMS2Email-Plus)
+              ID=io.github.sms2emailplus
+              CERT=ffe32bacd4a86de141fc86c6df4ca1f4758c3bbf06d86113e735c2a37d441701
+              NAME="SMS2Email+" ;;
+            AudioRecords)
+              ID=io.github.eternalbuilds.audiorecords
+              CERT=426c436052e0f7168483de7ed9c63b0e2bb9a87c2f5a08974702fa694e0b6296
+              NAME=AudioRecords ;;
+            *) echo "Unknown app: $APP"; exit 1 ;;
+          esac
+          {
+            echo "APP_REPO=$GITHUB_REPOSITORY_OWNER/$APP"
+            echo "APP_ID=$ID"
+            echo "APP_CERT_SHA256=$CERT"
+            echo "APP_NAME=$NAME"
+          } >> "$GITHUB_ENV"
 
       - name: Check the tag
         env:
@@ -59,6 +89,8 @@ jobs:
           git -C "$RUNNER_TEMP/app" sparse-checkout set metadata/en-US
           SRC="$RUNNER_TEMP/app/metadata/en-US"
           DST="metadata/$APP_ID/en-US"
+          mkdir -p "$DST/changelogs"
+          [ -f "metadata/$APP_ID.yml" ] || { echo "metadata/$APP_ID.yml is missing in this repo"; exit 1; }
           for f in full_description.txt short_description.txt; do
             [ -s "$SRC/$f" ] || { echo "$f is missing in $APP_REPO at $TAG"; exit 1; }
             cp "$SRC/$f" "$DST/$f"
@@ -79,7 +111,7 @@ jobs:
           "$BT/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/certs.txt"
           # Every signer line must name the same certificate (the wording differs between build-tools versions).
           CERT=$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt" | sort -u)
-          [ "$CERT" = "$APP_CERT_SHA256" ] || { echo "APK is not signed with the SMS2Email+ release key ($CERT)"; exit 1; }
+          [ "$CERT" = "$APP_CERT_SHA256" ] || { echo "APK is not signed with the $APP_NAME release key ($CERT)"; exit 1; }
           BADGING=$("$BT/aapt2" dump badging "$APK" | head -1)
           ID=$(echo "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
           CODE=$(echo "$BADGING" | sed -n "s/.* versionCode='\([0-9]*\)'.*/\1/p")
@@ -170,7 +202,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
-          git commit -m "Add SMS2Email+ ${TAG#v}" -m "Index updated by GitHub Actions."
+          git commit -m "Add $APP_NAME ${TAG#v}" -m "Index updated by GitHub Actions."
           git push origin HEAD:main
 
       - name: Remove the keystore

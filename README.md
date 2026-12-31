@@ -26,6 +26,7 @@ Repository signing key fingerprint (SHA-256):
 | App | Source code and releases |
 |---|---|
 | SMS2Email+ | [SMS2Email-Plus](https://github.com/EternalBuilds/SMS2Email-Plus) |
+| AudioRecords | [AudioRecords](https://github.com/EternalBuilds/AudioRecords) |
 
 Each app's APKs are the same files as on its GitHub releases, and are only accepted here when
 they are signed with that app's own release key.
