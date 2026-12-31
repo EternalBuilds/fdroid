@@ -135,8 +135,10 @@ jobs:
           REPO_URL="https://$OWNER.github.io/FDroid/repo"
           NEW_URL="https://eternalbuilds.github.io/FDroid/repo"
           MIRRORS=""
-          [ "$REPO_URL" != "$NEW_URL" ] && MIRRORS="mirrors:
-            - $NEW_URL"
+          # A mirror is the folder above repo/. Ours is FDroid, not fdroid, hence nonstandardwebroot.
+          [ "$REPO_URL" != "$NEW_URL" ] && MIRRORS="nonstandardwebroot: true
+          mirrors:
+            - ${NEW_URL%/repo}"
           cat > config.yml <<EOF
           sdk_path: $ANDROID_HOME
           repo_url: $REPO_URL
