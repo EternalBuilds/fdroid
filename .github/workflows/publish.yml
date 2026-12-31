@@ -1,4 +1,4 @@
-# Adds an SMS2Email+ GitHub release to this F-Droid repository and re-signs the index.
+# Adds an app's GitHub release (for now SMS2Email+) to this F-Droid repository and re-signs the index.
 # Started by SMS2Email-Plus when a release is published, or by hand from the Actions tab.
 name: Publish release
 
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  APP_REPO: SMS2EmailPlus/SMS2Email-Plus
+  APP_REPO: ${{ github.repository_owner }}/SMS2Email-Plus
   APP_ID: io.github.sms2emailplus
   # SHA-256 of the SMS2Email+ release signing certificate. APKs signed with any other key are refused.
   APP_CERT_SHA256: ffe32bacd4a86de141fc86c6df4ca1f4758c3bbf06d86113e735c2a37d441701
@@ -129,14 +129,23 @@ jobs:
           umask 077
           echo "$FDROID_KEYSTORE_BASE64" | base64 -d > keystore.p12
           cp repo/icons/repo-icon.png repo-icon.png
+          # The address follows the org's name. While the org moves to EternalBuilds, the new address
+          # is listed as a mirror, so F-Droid apps switch to it by themselves once the old one stops.
+          OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          REPO_URL="https://$OWNER.github.io/FDroid/repo"
+          NEW_URL="https://eternalbuilds.github.io/FDroid/repo"
+          MIRRORS=""
+          [ "$REPO_URL" != "$NEW_URL" ] && MIRRORS="mirrors:
+            - $NEW_URL"
           cat > config.yml <<EOF
           sdk_path: $ANDROID_HOME
-          repo_url: https://sms2emailplus.github.io/FDroid/repo
-          repo_name: SMS2Email+
+          repo_url: $REPO_URL
+          $MIRRORS
+          repo_name: EternalBuilds
           repo_description: >-
-            Official F-Droid repository of SMS2Email+, a fork of SMS2Email with a
-            brand-new UI, SMS filtering and PGP encryption. Source code:
-            https://github.com/SMS2EmailPlus/SMS2Email-Plus
+            Apps from EternalBuilds, the independent development work of one developer.
+            Every app is free and open source, built and signed by GitHub Actions from its
+            public source code: https://github.com/$GITHUB_REPOSITORY_OWNER
           repo_icon: repo-icon.png
           archive_older: 0
           repo_keyalias: 842f57793502
