@@ -1,0 +1,6 @@
+* PGP: choosing recipient keys always opens the PGP app, with each recipient's key ticked.
+* PGP: your own Send from key is ticked too, so you can read the emails in your Sent folder.
+* PGP: a warning names each address that won't be able to read the emails.
+* PGP: chosen keys show their email addresses instead of key IDs.
+* Cleaner screens: errors show with an icon, and info buttons open short tooltips.
+* Under the hood: the app now follows Android's recommended structure.
