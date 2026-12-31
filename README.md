@@ -9,11 +9,11 @@ public source code, and new releases appear here as soon as they are published.
 In F-Droid, Droid-ify or Neo Store, open **Repositories**, tap **+** and add:
 
 ```
-https://eternalbuilds.github.io/FDroid/repo?fingerprint=40266435d93dcc5a08178034f78dc7554aebb77d9beddb9a6391e3ac6c272e9c
+https://eternalbuilds.github.io/fdroid/repo?fingerprint=40266435d93dcc5a08178034f78dc7554aebb77d9beddb9a6391e3ac6c272e9c
 ```
 
-Or open [this link](https://eternalbuilds.github.io/FDroid/repo?fingerprint=40266435d93dcc5a08178034f78dc7554aebb77d9beddb9a6391e3ac6c272e9c) on your phone, or scan the QR code at
-<https://eternalbuilds.github.io/FDroid/repo/>.
+Or open [this link](https://eternalbuilds.github.io/fdroid/repo?fingerprint=40266435d93dcc5a08178034f78dc7554aebb77d9beddb9a6391e3ac6c272e9c) on your phone, or scan the QR code at
+<https://eternalbuilds.github.io/fdroid/repo/>.
 
 Repository signing key fingerprint (SHA-256):
 
