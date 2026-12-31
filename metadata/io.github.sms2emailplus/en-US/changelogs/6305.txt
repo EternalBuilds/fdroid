@@ -1,0 +1,4 @@
+* Settings now ends with an About section: version, source code and the open-source licenses used.
+* Removing a forward or a rule now uses a red button at the bottom with a confirmation, the same everywhere.
+* The Keep last field for automatic backups can be typed into or stepped with + and -.
+* Shared look with the other EternalBuilds apps.
