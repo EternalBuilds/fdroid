@@ -1,0 +1,6 @@
+First release of AudioRecords, rewritten from the 2022 Call Records app.
+
+* Works with any folder and any file naming, through file patterns you set up.
+* Search, date and time filters, sorting, and a fast scroller.
+* Share or delete many audios at once, and see their total size.
+* Backup and restore, including automatic backups.

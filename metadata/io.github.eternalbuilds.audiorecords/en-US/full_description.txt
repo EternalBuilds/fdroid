@@ -1,0 +1,12 @@
+AudioRecords is a light, private app for the audio files on your phone, such as call and voice recordings. It makes them easy to find, share and clean up.
+
+It started in 2020 as a Samsung-only Call Records app, because the Phone app and the file manager couldn't search recordings by contact or date, show their size, or share or delete many at once. It now works with any folder and any naming.
+
+* Your folders, your file names: choose the folders your audio is in, and for each one the file patterns to show, such as "Call Recording {name}_{date:yyMMdd}_{time:HHmmss}". The title is built from parts of the file name, and the date and time come from the name or from the file.
+* Search and filter by text, date range and time of day, and sort by date, name, size or length, with a fast scroller and jumps to the top or bottom.
+* Each audio shows its length and size, and a selection shows its total.
+* Share or delete any number of audios at once, through Android's own share sheet and delete confirmation.
+* Backup and restore of your folders and file patterns, with automatic daily, weekly or monthly backups to a folder you choose.
+* Private: no internet access, no accounts, no tracking. Your audio never leaves the phone.
+
+Android 10 or later. Free and open source under the Apache License 2.0.
