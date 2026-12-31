@@ -145,7 +145,7 @@ jobs:
           $MIRRORS
           repo_name: EternalBuilds
           repo_description: >-
-            Apps from EternalBuilds, the independent development work of one developer.
+            Apps from EternalBuilds, the independent development work of a developer.
             Every app is free and open source, built and signed by GitHub Actions from its
             public source code: https://github.com/$GITHUB_REPOSITORY_OWNER
           repo_icon: repo-icon.png

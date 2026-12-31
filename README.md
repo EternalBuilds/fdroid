@@ -1,6 +1,6 @@
 # EternalBuilds F-Droid repository
 
-The F-Droid repository of **EternalBuilds**, the independent development work of one developer.
+The F-Droid repository of **EternalBuilds**, the independent development work of a developer.
 Every app here is free and open source. Each one is built and signed by GitHub Actions from its
 public source code, and new releases appear here as soon as they are published.
 
