@@ -36,7 +36,11 @@ jobs:
   publish:
     runs-on: ubuntu-24.04
     steps:
+      # main as it is now, not the commit it was at when this run was requested: a run that waited
+      # for another app's publish (see concurrency above) must build on that one's push.
       - uses: actions/checkout@v5
+        with:
+          ref: main
 
       # Each app's ID and the SHA-256 of its release signing certificate. APKs signed with any
       # other key are refused.
