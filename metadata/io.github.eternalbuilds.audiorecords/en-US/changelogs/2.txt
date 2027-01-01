@@ -1,0 +1,5 @@
+* File patterns: optional text in [ ], choices with |, {*} for any text, and dates with month or day names such as 31 Dec 2026.
+* Date and time chips with many more formats, each showing an example.
+* Lists of files no pattern fits, on the folder and pattern pages.
+* A much faster scroller in long lists, and filters that stay in place while selecting.
+* Backups now include the automatic backup settings.
