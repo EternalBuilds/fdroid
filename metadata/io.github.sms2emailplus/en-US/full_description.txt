@@ -6,3 +6,5 @@ What's new compared with SMS2Email (https://github.com/SMS2Email/SMS2Email):
 * PGP encryption: optionally sign and encrypt every forwarded SMS with a PGP app on your phone.
 * SMS filtering: choose for each forward which SMS it sends, by sender, message text and SIM.
 * Backup & restore: export and import all settings, optionally password protected, with automatic daily, weekly or monthly backups.
+* Email title and body: write your own for each forward, with the sender, date, time, SIM and more.
+* SMS log (optional): keep failed, skipped or sent SMS on the phone, encrypted, and resend them to any forwards, with or without their filters.

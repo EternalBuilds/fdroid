@@ -1,0 +1,5 @@
+* SMS log (optional): keep failed, skipped or sent SMS on the phone, encrypted, and resend them to any forwards. Off by default.
+* Email title and body: write your own for each forward, with the sender, date, time, SIM and more.
+* Test connection on forwards and accounts, with a tick or an error mark on every test result.
+* Failed SMS on the home page can be marked as read.
+* Safer mail connections: TLS 1.3 only, and no encryption only for a home-network server.
