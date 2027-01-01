@@ -2,11 +2,11 @@ AudioRecords is a light, private app for the audio files on your phone, such as 
 
 It started in 2020 as a Samsung-only Call Records app, because the Phone app and the file manager couldn't search recordings by contact or date, show their size, or share or delete many at once. It now works with any folder and any naming.
 
-* Your folders, your file names: choose the folders your audio is in, and for each one the file patterns to show, such as "Call Recording {name}_{date:yyMMdd}_{time:HHmmss}". The title is built from parts of the file name, and the date and time come from the name or from the file. Parts can be optional, as in "Call [recording ]{name}", or skipped with {*}, and the editor lists the files no pattern fits.
+* Your folders, your file names: choose the folders your audio is in, and for each one the file patterns to show, such as "Call Recording {name}_{date:yyMMdd}_{time:HHmmss}". The title is built from parts of the file name, and the date and time come from the name or from the file. Parts can be optional, as in "Call [recording ]{name}", or skipped with {*}, and dates may use month and day names, such as 31 Dec 2026. The editor lists the files no pattern fits.
 * Search and filter by text, date range and time of day, and sort by date, name, size or length, with a fast scroller and jumps to the top or bottom.
 * Each audio shows its length and size, and a selection shows its total.
 * Share or delete any number of audios at once, through Android's own share sheet and delete confirmation.
-* Backup and restore of your folders and file patterns, with automatic daily, weekly or monthly backups to a folder you choose.
+* Backup and restore of your folders, file patterns and backup settings, with automatic daily, weekly or monthly backups to a folder you choose.
 * Private: no internet access, no accounts, no tracking. Your audio never leaves the phone.
 
 Android 10 or later. Free and open source under the Apache License 2.0.

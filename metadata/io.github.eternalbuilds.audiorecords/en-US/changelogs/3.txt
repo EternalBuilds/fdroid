@@ -1,0 +1,3 @@
+* Backup times are shorter and fit on one line, the same as in SMS2Email+.
+* The backup page looks the same as in SMS2Email+, and its import note fits on one line.
+* New store screenshots, with the date formats.
