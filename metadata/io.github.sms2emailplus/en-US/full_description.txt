@@ -2,9 +2,10 @@ SMS2Email+ forwards the SMS your phone receives to email, even when the app is c
 
 What's new compared with SMS2Email (https://github.com/SMS2Email/SMS2Email):
 
+* SMS log (optional): keep failed, skipped or sent SMS on the phone, encrypted, search them, and resend them to any forwards, with or without their filters.
+* Email title and body: write your own for each forward, with the sender, date, time, SIM and more.
 * Brand-new UI: set up a forward in three short steps, and see at a glance where your SMS go.
 * PGP encryption: optionally sign and encrypt every forwarded SMS with a PGP app on your phone.
 * SMS filtering: choose for each forward which SMS it sends, by sender, message text and SIM.
-* Backup & restore: export and import all settings, optionally password protected, with automatic daily, weekly or monthly backups.
-* Email title and body: write your own for each forward, with the sender, date, time, SIM and more.
-* SMS log (optional): keep failed, skipped or sent SMS on the phone, encrypted, and resend them to any forwards, with or without their filters.
+* Test connection: check that a forward can sign in to its mail server, without sending anything.
+* Backup & restore: export and import all settings and the SMS log, optionally password protected, with automatic daily, weekly or monthly backups.

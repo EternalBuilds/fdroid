@@ -1,0 +1,3 @@
+* Backup times are shorter and fit on one line, the same as in AudioRecords.
+* The Import row says whether a backup adds to or replaces your forwards.
+* New store screenshots, with the SMS log and the email title and body.
